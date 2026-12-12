@@ -1,0 +1,37 @@
+models:
+  - model_name: demographic_svd
+    precision: 0.364387
+    recall: 0.277009
+    f1: 0.256914
+    diversity: 0.034040
+    rmse: 0.933338
+    mae: 0.738754
+    ranked_user_count: 6040
+    relevant_user_count: 6009
+    test_count: 196411
+    neighbor_seconds: 0.224
+    model_seconds: 63.345
+  - model_name: demographic_als
+    precision: 0.423631
+    recall: 0.332840
+    f1: 0.306323
+    diversity: 0.036705
+    rmse: 0.852175
+    mae: 0.672932
+    ranked_user_count: 6040
+    relevant_user_count: 6009
+    test_count: 196411
+    neighbor_seconds: not_measured
+    model_seconds: not_measured
+  - model_name: demographic_lsh
+    precision: 0.424630
+    recall: 0.362792
+    f1: 0.320042
+    diversity: 0.046358
+    rmse: 1.037286
+    mae: 0.813040
+    ranked_user_count: 6040
+    relevant_user_count: 6009
+    test_count: 196411
+    neighbor_seconds: 8.326
+    model_seconds: 60.814

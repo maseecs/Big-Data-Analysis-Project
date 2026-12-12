@@ -1,0 +1,125 @@
+spark:
+  app_name: movielens-rating-experiment
+  shuffle_partitions: 8
+  log_level: WARN
+  local_dir: code/data/working/spark-local
+
+data:
+  ratings_file: code/data/ml-1m/ml-1m/ratings.dat
+  users_file: code/data/ml-1m/ml-1m/users.dat
+  movies_file: code/data/ml-1m/ml-1m/movies.dat
+  working_dir: code/data/working
+  metrics_file: code/output/metrics.yml
+  file_encoding: ISO-8859-1
+  field_separator: "::"
+  ratings_field_count: 4
+  users_field_count: 5
+  movies_field_count: 3
+
+split:
+  train_ratio: 0.8
+  seed: 42
+
+evaluation:
+  top_n: 10
+  relevant_threshold: 4.0
+  negative_sample_count: 100
+  rating_min: 1.0
+  rating_max: 5.0
+
+als:
+  rank: 12
+  reg_param: 0.1
+  max_iter: 10
+
+lsh:
+  num_hash_tables: 8
+  projections_per_table: 2
+  target_bucket_size: 800
+  max_bucket_multiple: 8
+  width_shrink_limit: 6
+  neighbor_count: 20
+  demographic_weight: 0.5
+
+svd:
+  n_factors: 20
+  n_epochs: 20
+  learning_rate: 0.005
+  regularization: 0.02
+  blend: 0.5
+  neighbor_count: 20
+
+demographics:
+  age_min: 1
+  age_max: 56
+  occupation_count: 21
+  female_label: F
+  male_label: M
+  zip_regions:
+    - "0"
+    - "1"
+    - "2"
+    - "3"
+    - "4"
+    - "5"
+    - "6"
+    - "7"
+    - "8"
+    - "9"
+    - "X"
+
+models:
+  svd_name: demographic_svd
+  als_name: demographic_als
+  lsh_name: demographic_lsh
+
+columns:
+  user_id: user_id
+  movie_id: movie_id
+  rating: rating
+  timestamp: timestamp
+  gender: gender
+  age: age
+  occupation: occupation
+  zip_code: zip_code
+  zip_region: zip_region
+  predicted_rating: predicted_rating
+  is_relevant: is_relevant
+  features: features
+  distance: distance
+  neighbor_id: neighbor_id
+  user_mean: user_mean
+  title: title
+  genres: genres
+  value: value
+
+speed:
+  ratings_file: code/data/ml-32m/ml-32m/ratings.csv
+  output_file: code/output/neighbor_speed.yml
+  source_user_column: userId
+  source_movie_column: movieId
+  source_rating_column: rating
+  source_timestamp_column: timestamp
+  order_column: order_key
+  sample_sizes:
+    - 5000
+    - 20000
+    - 50000
+  include_all_users: true
+  seed: 42
+  neighbor_count: 20
+  exact_time_limit_seconds: 7200
+  exact_batch_size: 400
+  exact_jobs: -1
+  max_result_size: 8g
+  shuffle_partitions: 16
+  rating_max: 5.0
+  distance_metric: euclidean
+  exact_algorithm: brute
+  exact_method_name: exact_knn
+  lsh_method_name: bucket_lsh
+  finished_status: finished
+  unfinished_status: did_not_finish
+  time_limit_note: stopped at the time limit
+  vector_note: "Each user is a sparse vector of the movies in that sample. The value is the rating divided by rating_max, then the vector is L2-normalized. Both searches use that same vector. Demographics are not included."
+  timer_note: "The clock starts after the sampled ratings are in memory. It includes building the vectors and finding the neighbor pairs. Spark is used only to read the ratings file. neighbor_recall is the fraction of exact neighbors that the bucket search also returned, and it is not_measured when the exact search does not finish."

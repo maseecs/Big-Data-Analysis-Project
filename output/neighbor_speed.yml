@@ -1,0 +1,83 @@
+ratings_file: "C:/Users/mahsa/Desktop/NUST/nust-ms-courses/bda_course/project/code/data/ml-32m/ml-32m/ratings.csv"
+seed: 42
+neighbor_count: 20
+num_hash_tables: 8
+projections_per_table: 2
+target_bucket_size: 800
+exact_time_limit_seconds: 7200
+rating_max: 5.0
+vector_note: "Each user is a sparse vector of the movies in that sample. The value is the rating divided by rating_max, then the vector is L2-normalized. Both searches use that same vector. Demographics are not included."
+timer_note: "The clock starts after the sampled ratings are in memory. It includes building the vectors and finding the neighbor pairs. Spark is used only to read the ratings file. neighbor_recall is the fraction of exact neighbors that the bucket search also returned, and it is not_measured when the exact search does not finish."
+rows:
+  - user_count: 5000
+    method_name: "exact_knn"
+    seconds: 1.722
+    status: "finished"
+    neighbor_edge_count: 100000
+    movie_count: 22717
+    neighbor_recall: not_measured
+    bucket_width: not_measured
+    note: ""
+  - user_count: 5000
+    method_name: "bucket_lsh"
+    seconds: 5.767
+    status: "finished"
+    neighbor_edge_count: 100000
+    movie_count: 22717
+    neighbor_recall: 0.936980
+    bucket_width: 1.918208
+    note: ""
+  - user_count: 20000
+    method_name: "exact_knn"
+    seconds: 20.316
+    status: "finished"
+    neighbor_edge_count: 400000
+    movie_count: 41659
+    neighbor_recall: not_measured
+    bucket_width: not_measured
+    note: ""
+  - user_count: 20000
+    method_name: "bucket_lsh"
+    seconds: 26.547
+    status: "finished"
+    neighbor_edge_count: 400000
+    movie_count: 41659
+    neighbor_recall: 0.581125
+    bucket_width: 0.920073
+    note: ""
+  - user_count: 50000
+    method_name: "exact_knn"
+    seconds: 130.247
+    status: "finished"
+    neighbor_edge_count: 1000000
+    movie_count: 57365
+    neighbor_recall: not_measured
+    bucket_width: not_measured
+    note: ""
+  - user_count: 50000
+    method_name: "bucket_lsh"
+    seconds: 70.182
+    status: "finished"
+    neighbor_edge_count: 1000000
+    movie_count: 57365
+    neighbor_recall: 0.331989
+    bucket_width: 0.604644
+    note: ""
+  - user_count: 200948
+    method_name: "exact_knn"
+    seconds: 2088.872
+    status: "finished"
+    neighbor_edge_count: 4018960
+    movie_count: 84432
+    neighbor_recall: not_measured
+    bucket_width: not_measured
+    note: ""
+  - user_count: 200948
+    method_name: "bucket_lsh"
+    seconds: 282.850
+    status: "finished"
+    neighbor_edge_count: 4018960
+    movie_count: 84432
+    neighbor_recall: 0.103190
+    bucket_width: 0.297356
+    note: ""
