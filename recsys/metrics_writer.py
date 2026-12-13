@@ -5,8 +5,8 @@ This module is imported by the experiment. It is not run directly.
 
 from pathlib import Path
 
-from code.src.contracts import BaseMetricsWriter
-from code.src.records import MetricReport, MetricsWriteRequest, MetricsWriteResult
+from recsys.contracts import BaseMetricsWriter
+from recsys.records import MetricReport, MetricsWriteRequest, MetricsWriteResult
 
 
 def format_seconds(value: float) -> str:

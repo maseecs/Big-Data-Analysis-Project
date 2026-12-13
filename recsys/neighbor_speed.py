@@ -1,6 +1,6 @@
 """Time exact neighbor search against bucketed random projection.
 
-This module is imported by code.speed_main. It is not run directly.
+This module is imported by recsys.speed_main. It is not run directly.
 MovieLens 32M has no user file, so this benchmark does not score ratings.
 Spark reads the ratings file. The neighbor searches themselves run in memory.
 """
@@ -16,18 +16,18 @@ from scipy.sparse import csr_matrix
 from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import normalize
 
-import code.src.settings as settings
-from code.src.bucket_search import search_buckets
-from code.src.bucket_search import shared_neighbor_fraction
-from code.src.contracts import BaseNeighborBenchmark
-from code.src.records import ColumnNames
-from code.src.records import LshSettings
-from code.src.records import SpeedBenchmarkRequest
-from code.src.records import SpeedBenchmarkResult
-from code.src.records import SpeedReportHeader
-from code.src.records import SpeedRow
-from code.src.records import SpeedSettings
-from code.src.spark_runtime import open_spark
+import recsys.settings as settings
+from recsys.bucket_search import search_buckets
+from recsys.bucket_search import shared_neighbor_fraction
+from recsys.contracts import BaseNeighborBenchmark
+from recsys.records import ColumnNames
+from recsys.records import LshSettings
+from recsys.records import SpeedBenchmarkRequest
+from recsys.records import SpeedBenchmarkResult
+from recsys.records import SpeedReportHeader
+from recsys.records import SpeedRow
+from recsys.records import SpeedSettings
+from recsys.spark_runtime import open_spark
 
 
 class SampledRatings:
@@ -126,6 +126,26 @@ def format_optional_number(value: float, digits: str) -> str:
     if value < 0.0:
         return "not_measured"
     return format(value, digits)
+
+
+def report_path(absolute_path: str, project_root: str) -> str:
+    """Return a project-relative path when the file is inside the project.
+
+    Args:
+        absolute_path (str): File path stored in config.
+        project_root (str): Repository root.
+
+    Returns:
+        str: Relative path with forward slashes, or the absolute path when the file is outside the project.
+    """
+
+    path = Path(absolute_path).resolve()
+    root = Path(project_root).resolve()
+    try:
+        relative = path.relative_to(root)
+    except ValueError:
+        return path.as_posix()
+    return relative.as_posix()
 
 
 def write_speed_report(destination: str, header: SpeedReportHeader, rows: tuple) -> str:
@@ -602,7 +622,7 @@ class NeighborSpeedBenchmark(BaseNeighborBenchmark):
             flush=True,
         )
         header = SpeedReportHeader(
-            ratings_file=speed.ratings_file,
+            ratings_file=report_path(speed.ratings_file, app_config.project_root),
             seed=speed.seed,
             neighbor_count=speed.neighbor_count,
             num_hash_tables=lsh.num_hash_tables,

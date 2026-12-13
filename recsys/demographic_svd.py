@@ -9,11 +9,11 @@ import numpy as np
 import pandas as pd
 from sklearn.neighbors import NearestNeighbors
 
-import code.src.settings as settings
-from code.src.contracts import BaseRecommender
-from code.src.features import clip_rating, demographic_values
-from code.src.records import RecommendRequest, RecommendResult
-from code.src.spark_runtime import open_spark, write_table
+import recsys.settings as settings
+from recsys.contracts import BaseRecommender
+from recsys.features import clip_rating, demographic_values
+from recsys.records import RecommendRequest, RecommendResult
+from recsys.spark_runtime import open_spark, write_table
 
 
 def fit_surprise_model(train: pd.DataFrame, user_column: str, movie_column: str, rating_column: str, n_factors: int, n_epochs: int, learning_rate: float, regularization: float, seed: int, rating_min: float, rating_max: float):
@@ -167,32 +167,6 @@ class FunkSvdModel:
         estimate = self.global_mean + float(self.user_bias[user_row]) + float(self.item_bias[item_row])
         estimate += float(self.user_factors[user_row].dot(self.item_factors[item_row]))
         return estimate
-
-
-def neighbor_rating(user_id: int, movie_id: int, neighbor_ids: dict, ratings_by_movie: dict) -> float:
-    """Mean training rating of demographic neighbors for one movie.
-
-    Args:
-        user_id (int): Target user.
-        movie_id (int): Movie to score.
-        neighbor_ids (dict): User id to neighbor ids. Local to the fitter.
-        ratings_by_movie (dict): Movie id to a map of user id to rating.
-
-    Returns:
-        float: Neighbor mean, or NaN when no neighbor rated the movie.
-    """
-
-    movie_ratings = ratings_by_movie.get(movie_id)
-    if movie_ratings is None:
-        return float("nan")
-    values = []
-    for neighbor_id in neighbor_ids.get(user_id, ()):
-        rating = movie_ratings.get(neighbor_id)
-        if rating is not None:
-            values.append(rating)
-    if not values:
-        return float("nan")
-    return float(sum(values) / float(len(values)))
 
 
 class DemographicSvdRecommender(BaseRecommender):
@@ -361,7 +335,17 @@ class DemographicSvdRecommender(BaseRecommender):
                 user_id = int(getattr(record, columns.user_id))
                 movie_id = int(getattr(record, columns.movie_id))
                 svd_rating = svd_value(user_id, movie_id)
-                neighbor_mean = neighbor_rating(user_id, movie_id, neighbor_ids, ratings_by_movie)
+                movie_ratings = ratings_by_movie.get(movie_id)
+                neighbor_values = []
+                if movie_ratings is not None:
+                    for neighbor_id in neighbor_ids.get(user_id, ()):
+                        rating = movie_ratings.get(neighbor_id)
+                        if rating is not None:
+                            neighbor_values.append(rating)
+                if neighbor_values:
+                    neighbor_mean = float(sum(neighbor_values) / float(len(neighbor_values)))
+                else:
+                    neighbor_mean = float("nan")
                 if neighbor_mean != neighbor_mean:
                     blended = svd_rating
                 else:

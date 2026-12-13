@@ -6,10 +6,10 @@ This module is imported by the experiment. It is not run directly.
 from pyspark.sql import functions as F
 from pyspark.sql.window import Window
 
-import code.src.settings as settings
-from code.src.contracts import BaseSplitter
-from code.src.records import SplitRequest, SplitResult
-from code.src.spark_runtime import open_spark, read_table, write_table
+import recsys.settings as settings
+from recsys.contracts import BaseSplitter
+from recsys.records import SplitRequest, SplitResult
+from recsys.spark_runtime import open_spark, read_table, write_table
 
 
 class PerUserSplitter(BaseSplitter):

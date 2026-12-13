@@ -1,6 +1,6 @@
 """Run loading, the three models, and the shared evaluation.
 
-This module is imported by code.main. It is not run directly.
+This module is imported by recsys.main. It is not run directly.
 """
 
 from dataclasses import replace
@@ -8,8 +8,8 @@ from pathlib import Path
 
 from pyspark.sql import functions as F
 
-import code.src.settings as settings
-from code.src.contracts import (
+import recsys.settings as settings
+from recsys.contracts import (
     BaseCandidateBuilder,
     BaseEvaluator,
     BaseExperiment,
@@ -18,7 +18,7 @@ from code.src.contracts import (
     BaseRecommender,
     BaseSplitter,
 )
-from code.src.records import (
+from recsys.records import (
     CandidateRequest,
     ExperimentRequest,
     ExperimentResult,
@@ -31,7 +31,7 @@ from code.src.records import (
     SplitRequest,
     SplitResult,
 )
-from code.src.spark_runtime import open_spark, read_table
+from recsys.spark_runtime import open_spark, read_table
 
 
 def parse_saved_seconds(text: str) -> float:

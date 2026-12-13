@@ -1,4 +1,4 @@
-ratings_file: "C:/Users/mahsa/Desktop/NUST/nust-ms-courses/bda_course/project/code/data/ml-32m/ml-32m/ratings.csv"
+ratings_file: "data/ml-32m/ml-32m/ratings.csv"
 seed: 42
 neighbor_count: 20
 num_hash_tables: 8

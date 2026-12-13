@@ -1,8 +1,8 @@
 """Run the MovieLens 1M rating experiment.
 
-Run from the project root with the virtual environment inside code:
+Run from the project root:
 
-    code\\.venv\\Scripts\\python -m code.main
+    .venv\\Scripts\\python -m recsys.main
 
 The python command on PATH may be an older Anaconda install. Use the virtual
 environment created with Python 3.11.
@@ -10,17 +10,17 @@ environment created with Python 3.11.
 
 import sys
 
-from code.src.candidate_builder import SharedCandidateBuilder
-from code.src.config_loader import ConfigLoader
-from code.src.demographic_als import DemographicAlsRecommender
-from code.src.demographic_lsh import DemographicLshRecommender
-from code.src.demographic_svd import DemographicSvdRecommender
-from code.src.metrics_writer import YamlMetricsWriter
-from code.src.movielens_loader import MovieLensLoader
-from code.src.per_user_splitter import PerUserSplitter
-from code.src.ranking_evaluator import RankingEvaluator
-from code.src.rating_experiment import RatingExperiment
-from code.src.records import ConfigLoadRequest, ExperimentRequest
+from recsys.candidate_builder import SharedCandidateBuilder
+from recsys.config_loader import ConfigLoader
+from recsys.demographic_als import DemographicAlsRecommender
+from recsys.demographic_lsh import DemographicLshRecommender
+from recsys.demographic_svd import DemographicSvdRecommender
+from recsys.metrics_writer import YamlMetricsWriter
+from recsys.movielens_loader import MovieLensLoader
+from recsys.per_user_splitter import PerUserSplitter
+from recsys.ranking_evaluator import RankingEvaluator
+from recsys.rating_experiment import RatingExperiment
+from recsys.records import ConfigLoadRequest, ExperimentRequest
 
 
 def main() -> None:

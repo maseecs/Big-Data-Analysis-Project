@@ -1,8 +1,8 @@
 """Time exact neighbor search against in-memory bucketed random projection on MovieLens 32M.
 
-Run from the project root with the virtual environment inside code:
+Run from the project root:
 
-    code\\.venv\\Scripts\\python -m code.speed_main
+    .venv\\Scripts\\python -m recsys.speed_main
 
 This does not refit the MovieLens 1M rating models. The python command on PATH
 may be an older Anaconda install. Use the virtual environment created with Python 3.11.
@@ -10,10 +10,10 @@ may be an older Anaconda install. Use the virtual environment created with Pytho
 
 import sys
 
-from code.src.config_loader import ConfigLoader
-from code.src.neighbor_speed import NeighborSpeedBenchmark
-from code.src.records import ConfigLoadRequest
-from code.src.records import SpeedBenchmarkRequest
+from recsys.config_loader import ConfigLoader
+from recsys.neighbor_speed import NeighborSpeedBenchmark
+from recsys.records import ConfigLoadRequest
+from recsys.records import SpeedBenchmarkRequest
 
 
 def main() -> None:

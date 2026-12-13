@@ -10,7 +10,7 @@ from pathlib import Path
 
 from pyspark.sql import DataFrame, SparkSession
 
-import code.src.settings as settings
+import recsys.settings as settings
 
 
 def open_spark() -> SparkSession:

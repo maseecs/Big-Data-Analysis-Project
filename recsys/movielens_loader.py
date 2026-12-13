@@ -6,10 +6,10 @@ This module is imported by the experiment. It is not run directly.
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 
-import code.src.settings as settings
-from code.src.contracts import BaseLoader
-from code.src.records import LoadRequest, LoadResult
-from code.src.spark_runtime import open_spark, write_table
+import recsys.settings as settings
+from recsys.contracts import BaseLoader
+from recsys.records import LoadRequest, LoadResult
+from recsys.spark_runtime import open_spark, write_table
 
 
 def read_separated_lines(spark: SparkSession, path: str, encoding: str, separator: str, field_count: int, value_column: str) -> DataFrame:

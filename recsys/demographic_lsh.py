@@ -14,15 +14,15 @@ from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
 from scipy.sparse import csr_matrix
 
-import code.src.settings as settings
-from code.src.bucket_search import search_buckets
-from code.src.contracts import BaseRecommender
-from code.src.features import normalized_sparse_parts
-from code.src.records import RecommendRequest
-from code.src.records import RecommendResult
-from code.src.spark_runtime import open_spark
-from code.src.spark_runtime import read_table
-from code.src.spark_runtime import write_table
+import recsys.settings as settings
+from recsys.bucket_search import search_buckets
+from recsys.contracts import BaseRecommender
+from recsys.features import normalized_sparse_parts
+from recsys.records import RecommendRequest
+from recsys.records import RecommendResult
+from recsys.spark_runtime import open_spark
+from recsys.spark_runtime import read_table
+from recsys.spark_runtime import write_table
 
 
 def predict_from_neighbors(

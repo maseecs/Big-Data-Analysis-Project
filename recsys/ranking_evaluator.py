@@ -6,12 +6,12 @@ This module is imported by the experiment. It is not run directly.
 import numpy as np
 import pandas as pd
 
-import code.src.settings as settings
-from code.src.contracts import BaseEvaluator
-from code.src.records import EvaluateRequest, MetricReport
+import recsys.settings as settings
+from recsys.contracts import BaseEvaluator
+from recsys.records import EvaluateRequest, MetricReport, RankingScore, RatingError
 
 
-def rating_errors(test: pd.DataFrame, predictions: pd.DataFrame, user_column: str, movie_column: str, rating_column: str, predicted_column: str) -> tuple:
+def rating_errors(test: pd.DataFrame, predictions: pd.DataFrame, user_column: str, movie_column: str, rating_column: str, predicted_column: str) -> RatingError:
     """Compute RMSE and MAE on held-out ratings.
 
     Args:
@@ -23,7 +23,7 @@ def rating_errors(test: pd.DataFrame, predictions: pd.DataFrame, user_column: st
         predicted_column (str): Predicted rating column.
 
     Returns:
-        tuple: RMSE, MAE, and the number of scored ratings.
+        RatingError: RMSE, MAE, and the number of scored ratings.
 
     Raises:
         RuntimeError: When any held-out pair has no prediction.
@@ -37,10 +37,10 @@ def rating_errors(test: pd.DataFrame, predictions: pd.DataFrame, user_column: st
     error = merged[rating_column].astype(float) - merged[predicted_column].astype(float)
     rmse = float(np.sqrt(np.mean(np.square(error))))
     mae = float(np.mean(np.abs(error)))
-    return (rmse, mae, int(len(merged)))
+    return RatingError(rmse=rmse, mae=mae, test_count=int(len(merged)))
 
 
-def ranking_scores(candidates: pd.DataFrame, predictions: pd.DataFrame, user_column: str, movie_column: str, predicted_column: str, relevant_column: str, top_n: int) -> tuple:
+def ranking_scores(candidates: pd.DataFrame, predictions: pd.DataFrame, user_column: str, movie_column: str, predicted_column: str, relevant_column: str, top_n: int) -> RankingScore:
     """Compute mean precision, recall, F1, and diversity.
 
     Precision, recall, and F1 are averaged over users who have at least one
@@ -56,7 +56,7 @@ def ranking_scores(candidates: pd.DataFrame, predictions: pd.DataFrame, user_col
         top_n (int): List length.
 
     Returns:
-        tuple: Precision, recall, F1, diversity, ranked user count, and relevant user count.
+        RankingScore: Precision, recall, F1, diversity, ranked user count, and relevant user count.
 
     Raises:
         RuntimeError: When any candidate pair has no prediction.
@@ -110,7 +110,14 @@ def ranking_scores(candidates: pd.DataFrame, predictions: pd.DataFrame, user_col
         diversity = float(len(recommended) / float(ranked_users * top_n))
     else:
         diversity = 0.0
-    return (precision_mean, recall_mean, f1_mean, diversity, ranked_users, len(precision_values))
+    return RankingScore(
+        precision=precision_mean,
+        recall=recall_mean,
+        f1=f1_mean,
+        diversity=diversity,
+        ranked_user_count=ranked_users,
+        relevant_user_count=len(precision_values),
+    )
 
 
 class RankingEvaluator(BaseEvaluator):
@@ -144,7 +151,7 @@ class RankingEvaluator(BaseEvaluator):
         for frame in (test, candidates, test_predictions, candidate_predictions):
             frame[columns.user_id] = frame[columns.user_id].astype(int)
             frame[columns.movie_id] = frame[columns.movie_id].astype(int)
-        rmse, mae, test_count = rating_errors(
+        rating_error = rating_errors(
             test,
             test_predictions,
             columns.user_id,
@@ -152,7 +159,7 @@ class RankingEvaluator(BaseEvaluator):
             columns.rating,
             columns.predicted_rating,
         )
-        precision, recall, f1, diversity, ranked_users, relevant_users = ranking_scores(
+        ranking = ranking_scores(
             candidates,
             candidate_predictions,
             columns.user_id,
@@ -163,13 +170,13 @@ class RankingEvaluator(BaseEvaluator):
         )
         return MetricReport(
             model_name=request.model_name,
-            precision=precision,
-            recall=recall,
-            f1=f1,
-            diversity=diversity,
-            rmse=rmse,
-            mae=mae,
-            ranked_user_count=ranked_users,
-            relevant_user_count=relevant_users,
-            test_count=test_count,
+            precision=ranking.precision,
+            recall=ranking.recall,
+            f1=ranking.f1,
+            diversity=ranking.diversity,
+            rmse=rating_error.rmse,
+            mae=rating_error.mae,
+            ranked_user_count=ranking.ranked_user_count,
+            relevant_user_count=ranking.relevant_user_count,
+            test_count=rating_error.test_count,
         )

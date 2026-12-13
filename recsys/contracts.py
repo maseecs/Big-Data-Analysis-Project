@@ -5,7 +5,7 @@ This module is imported by the concrete services. It is not run directly.
 
 from abc import ABC, abstractmethod
 
-from code.src.records import (
+from recsys.records import (
     CandidateRequest,
     CandidateResult,
     ConfigLoadRequest,

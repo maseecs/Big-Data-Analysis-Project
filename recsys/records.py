@@ -328,7 +328,7 @@ class ConfigLoadRequest:
 
     Fields:
         env_file_name (str): File name of the environment file in the project root.
-        config_file_name (str): File name of the YAML config under code/config.
+        config_file_name (str): File name of the YAML config under config/.
     """
 
     env_file_name: str
@@ -491,6 +491,42 @@ class EvaluateRequest:
 
 
 @dataclass(frozen=True)
+class RatingError:
+    """Rating error on held-out pairs.
+
+    Fields:
+        rmse (float): Root mean squared error.
+        mae (float): Mean absolute error.
+        test_count (int): Number of scored ratings.
+    """
+
+    rmse: float
+    mae: float
+    test_count: int
+
+
+@dataclass(frozen=True)
+class RankingScore:
+    """Mean ranking metrics for one model.
+
+    Fields:
+        precision (float): Mean precision at the configured list length.
+        recall (float): Mean recall at the configured list length.
+        f1 (float): Mean F1 at the configured list length.
+        diversity (float): Unique recommended movies divided by users times list length.
+        ranked_user_count (int): Users who received a recommendation list.
+        relevant_user_count (int): Users included in the precision, recall, and F1 means.
+    """
+
+    precision: float
+    recall: float
+    f1: float
+    diversity: float
+    ranked_user_count: int
+    relevant_user_count: int
+
+
+@dataclass(frozen=True)
 class MetricReport:
     """Scores for one model.
 
@@ -578,7 +614,7 @@ class SpeedReportHeader:
     """Settings copied into the neighbor-speed YAML file.
 
     Fields:
-        ratings_file (str): Ratings CSV used for the sample.
+        ratings_file (str): Ratings CSV path written in the report, relative to the project when the file is inside it.
         seed (int): Sample and LSH seed.
         neighbor_count (int): Neighbors requested for each user.
         num_hash_tables (int): Number of LSH hash tables.

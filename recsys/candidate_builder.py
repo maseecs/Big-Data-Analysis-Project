@@ -8,10 +8,10 @@ import random
 from pyspark.sql import functions as F
 from pyspark.sql.types import ArrayType, IntegerType
 
-import code.src.settings as settings
-from code.src.contracts import BaseCandidateBuilder
-from code.src.records import CandidateRequest, CandidateResult
-from code.src.spark_runtime import open_spark, read_table, write_table
+import recsys.settings as settings
+from recsys.contracts import BaseCandidateBuilder
+from recsys.records import CandidateRequest, CandidateResult
+from recsys.spark_runtime import open_spark, read_table, write_table
 
 
 def sample_unseen_movies(

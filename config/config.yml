@@ -2,14 +2,14 @@ spark:
   app_name: movielens-rating-experiment
   shuffle_partitions: 8
   log_level: WARN
-  local_dir: code/data/working/spark-local
+  local_dir: data/working/spark-local
 
 data:
-  ratings_file: code/data/ml-1m/ml-1m/ratings.dat
-  users_file: code/data/ml-1m/ml-1m/users.dat
-  movies_file: code/data/ml-1m/ml-1m/movies.dat
-  working_dir: code/data/working
-  metrics_file: code/output/metrics.yml
+  ratings_file: data/ml-1m/ml-1m/ratings.dat
+  users_file: data/ml-1m/ml-1m/users.dat
+  movies_file: data/ml-1m/ml-1m/movies.dat
+  working_dir: data/working
+  metrics_file: output/metrics.yml
   file_encoding: ISO-8859-1
   field_separator: "::"
   ratings_field_count: 4
@@ -94,8 +94,8 @@ columns:
   value: value
 
 speed:
-  ratings_file: code/data/ml-32m/ml-32m/ratings.csv
-  output_file: code/output/neighbor_speed.yml
+  ratings_file: data/ml-32m/ml-32m/ratings.csv
+  output_file: output/neighbor_speed.yml
   source_user_column: userId
   source_movie_column: movieId
   source_rating_column: rating

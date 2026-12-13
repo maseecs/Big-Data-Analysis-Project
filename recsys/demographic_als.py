@@ -12,10 +12,10 @@ from pyspark.ml.recommendation import ALS
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
 
-import code.src.settings as settings
-from code.src.contracts import BaseRecommender
-from code.src.records import RecommendRequest, RecommendResult
-from code.src.spark_runtime import open_spark, read_table, write_table
+import recsys.settings as settings
+from recsys.contracts import BaseRecommender
+from recsys.records import RecommendRequest, RecommendResult
+from recsys.spark_runtime import open_spark, read_table, write_table
 
 
 def apply_correction(
