@@ -71,6 +71,3 @@ The bucket target is 800 users, with 8 hash tables and 2 projections in each tab
 
 An earlier Spark `BucketedRandomProjectionLSH` join was removed. At 5,000 users it was slower than exact search, and at 20,000 users its shuffle filled the disk before it returned neighbor pairs. That join did not show a speedup on the Windows 10 test machine. Spark still loads the 1M data, splits it, and fits ALS.
 
-## Conventions
-
-Services are classes. Each category has a framework-free base class with a name and one public `run` method. Callers depend on the base class. Public inputs and outputs are dataclasses. Strings that control the experiment live in `config/config.yml`. `SPARK_MASTER` and `SPARK_DRIVER_MEMORY` live in `.env`, and `.env.example` is the template. There is one global config object. It is loaded at startup and cannot be replaced. Shell commands for this project are appended to `commands.log`.
