@@ -1,0 +1,6 @@
+C:\Users\mahsa\Desktop\NUST\nust-ms-courses\bda_course\project\code\.venv\Scripts\python.exe _check_download.py
+Invoke-WebRequest -Uri https://files.grouplens.org/datasets/movielens/ml-1m.zip -Method Head
+C:\Users\mahsa\Desktop\NUST\nust-ms-courses\bda_course\project\code\.venv\Scripts\python.exe _check_cert.py
+C:\Users\mahsa\Desktop\NUST\nust-ms-courses\bda_course\project\code\.venv\Scripts\python.exe -m pip install certifi
+C:\Users\mahsa\Desktop\NUST\nust-ms-courses\bda_course\project\code\.venv\Scripts\python.exe _check_download.py
+C:\Users\mahsa\Desktop\NUST\nust-ms-courses\bda_course\project\code\.venv\Scripts\python.exe _check_zip.py

@@ -14,7 +14,9 @@ Spark loads the MovieLens 1M files, joins them, splits them, and fits ALS. The L
 
 ## Setup
 
-The MovieLens files are not included in this repository. Place the MovieLens 1M files at `data/ml-1m/ml-1m/ratings.dat`, `users.dat`, and `movies.dat`. Place the MovieLens 32M ratings file at `data/ml-32m/ml-32m/ratings.csv`.
+The MovieLens files are not included in this repository. GroupLens publishes MovieLens 1M at https://grouplens.org/datasets/movielens/1m/ and the zip at https://files.grouplens.org/datasets/movielens/ml-1m.zip. MovieLens 32M is at https://grouplens.org/datasets/movielens/32m/ and the zip at https://files.grouplens.org/datasets/movielens/ml-32m.zip.
+
+When the files are missing and `download.auto_download` is true, `recsys.main` downloads and unpacks the 1M zip into `data/ml-1m/`. `recsys.speed_main` downloads and unpacks the 32M zip into `data/ml-32m/`. The 1M zip is about 6 MB. The 32M zip is about 240 MB. Unpacking puts `ratings.dat`, `users.dat`, and `movies.dat` at `data/ml-1m/ml-1m/`, and `ratings.csv` at `data/ml-32m/ml-32m/`. Files that are already present are left as they are. The download verifies the site certificate. If that fails, the message names the folder where the zip should be unpacked by hand. Set `auto_download` to false in `config/config.yml` to place the files yourself. The zip addresses are `download.movielens_1m_url` and `download.movielens_32m_url` in that same file.
 
 Spark requires Java 11. Copy `.env.example` to `.env` in the project root before the first run. `.env.example` sets the Spark driver to 4g. The runs reported below used 8g on a Windows 10 machine with about 20 GB of RAM, because the 32M ratings are collected onto the driver and the accuracy run fits the models on the full 1M file. Set `SPARK_DRIVER_MEMORY=8g` in `.env` on a machine of that size. A smaller machine can keep 4g. The 32M read may then fail for lack of memory.
 
@@ -52,7 +54,7 @@ In the 1M run, the LSH neighbor search took 8.326 seconds, and every one of the 
 
 ## Neighbor-search speed on MovieLens 32M
 
-Neighbor-search speed is a separate run. It does not replace the 1M accuracy comparison. MovieLens 32M has ratings and no user details. Spark only reads the ratings file. Both searches then use the same L2-normalized sparse rating vector, with no demographics. The sizes are 5,000, then 20,000, then 50,000 users, then every user in the file. The clock starts after the sample is in memory and covers building the vectors and finding the neighbor pairs. The exact-search time limit is 7200 seconds. `neighbor_recall` is the fraction of that user's exact top 20 neighbors that the bucket search also returned. It is `not_measured` when the exact search does not finish. The bucket width is chosen from the vectors so the average bucket stays near the target in `config/config.yml`.
+Neighbor-search speed is a separate run. It does not replace the 1M accuracy comparison. The first speed run downloads MovieLens 32M when `data/ml-32m/ml-32m/ratings.csv` is not already there. MovieLens 32M has ratings and no user details. Spark only reads the ratings file. Both searches then use the same L2-normalized sparse rating vector, with no demographics. The sizes are 5,000, then 20,000, then 50,000 users, then every user in the file. The clock starts after the sample is in memory and covers building the vectors and finding the neighbor pairs. The exact-search time limit is 7200 seconds. `neighbor_recall` is the fraction of that user's exact top 20 neighbors that the bucket search also returned. It is `not_measured` when the exact search does not finish. The bucket width is chosen from the vectors so the average bucket stays near the target in `config/config.yml`.
 
 ```
 .venv\Scripts\python -m recsys.speed_main

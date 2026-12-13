@@ -18,6 +18,7 @@ from recsys.records import (
     ConfigLoadRequest,
     DataSettings,
     DemographicSettings,
+    DownloadSettings,
     EvaluationSettings,
     LshSettings,
     ModelNames,
@@ -344,6 +345,13 @@ class ConfigLoader(BaseConfigLoader):
                 time_limit_note=self._text("speed", "time_limit_note"),
                 vector_note=self._text("speed", "vector_note"),
                 timer_note=self._text("speed", "timer_note"),
+            ),
+            download=DownloadSettings(
+                auto_download=self._bool("download", "auto_download"),
+                movielens_1m_url=self._text("download", "movielens_1m_url"),
+                movielens_32m_url=self._text("download", "movielens_32m_url"),
+                timeout_seconds=self._int("download", "timeout_seconds"),
+                user_agent=self._text("download", "user_agent"),
             ),
         )
         settings.config = loaded

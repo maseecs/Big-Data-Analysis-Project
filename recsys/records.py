@@ -57,6 +57,25 @@ class DataSettings:
 
 
 @dataclass(frozen=True)
+class DownloadSettings:
+    """Automatic GroupLens downloads.
+
+    Fields:
+        auto_download (bool): Download a missing dataset before the run that needs it.
+        movielens_1m_url (str): Zip URL for MovieLens 1M.
+        movielens_32m_url (str): Zip URL for MovieLens 32M.
+        timeout_seconds (int): Seconds to wait for the next chunk of a download.
+        user_agent (str): User-Agent header sent with the download request.
+    """
+
+    auto_download: bool
+    movielens_1m_url: str
+    movielens_32m_url: str
+    timeout_seconds: int
+    user_agent: str
+
+
+@dataclass(frozen=True)
 class SplitSettings:
     """Per-user train and test split.
 
@@ -306,6 +325,7 @@ class AppConfig:
         models (ModelNames): Model names.
         columns (ColumnNames): Shared column names.
         speed (SpeedSettings): MovieLens 32M neighbor-search timing settings.
+        download (DownloadSettings): GroupLens zip URLs and the automatic-download switch.
     """
 
     project_root: str
@@ -320,6 +340,7 @@ class AppConfig:
     models: ModelNames
     columns: ColumnNames
     speed: SpeedSettings
+    download: DownloadSettings
 
 
 @dataclass(frozen=True)
@@ -333,6 +354,40 @@ class ConfigLoadRequest:
 
     env_file_name: str
     config_file_name: str
+
+
+@dataclass(frozen=True)
+class FetchRequest:
+    """One dataset zip to place on disk when its files are missing.
+
+    Fields:
+        zip_url (str): Address of the zip archive.
+        extract_dir (str): Directory that receives the unpacked archive.
+        required_files (tuple): Absolute paths that must exist after unpacking.
+        auto_download (bool): Download when a required file is missing.
+        timeout_seconds (int): Seconds to wait for the next chunk of the download.
+        user_agent (str): User-Agent header sent with the download request.
+    """
+
+    zip_url: str
+    extract_dir: str
+    required_files: tuple
+    auto_download: bool
+    timeout_seconds: int
+    user_agent: str
+
+
+@dataclass(frozen=True)
+class FetchResult:
+    """Outcome of checking or downloading one dataset.
+
+    Fields:
+        downloaded (bool): True when this call downloaded and unpacked the zip.
+        extract_dir (str): Directory that holds the unpacked archive.
+    """
+
+    downloaded: bool
+    extract_dir: str
 
 
 @dataclass(frozen=True)

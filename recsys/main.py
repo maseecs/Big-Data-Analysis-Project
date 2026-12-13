@@ -12,6 +12,9 @@ import sys
 
 from recsys.candidate_builder import SharedCandidateBuilder
 from recsys.config_loader import ConfigLoader
+from recsys.dataset_fetcher import BaseDatasetFetcher
+from recsys.dataset_fetcher import GroupLensFetcher
+from recsys.dataset_fetcher import archive_directory
 from recsys.demographic_als import DemographicAlsRecommender
 from recsys.demographic_lsh import DemographicLshRecommender
 from recsys.demographic_svd import DemographicSvdRecommender
@@ -20,7 +23,7 @@ from recsys.movielens_loader import MovieLensLoader
 from recsys.per_user_splitter import PerUserSplitter
 from recsys.ranking_evaluator import RankingEvaluator
 from recsys.rating_experiment import RatingExperiment
-from recsys.records import ConfigLoadRequest, ExperimentRequest
+from recsys.records import ConfigLoadRequest, ExperimentRequest, FetchRequest
 
 
 def main() -> None:
@@ -34,6 +37,21 @@ def main() -> None:
         raise RuntimeError("Python 3.9 or newer is required. Use the project virtual environment.")
     app_config = ConfigLoader("config_loader").run(
         ConfigLoadRequest(env_file_name=".env", config_file_name="config.yml")
+    )
+    fetcher: BaseDatasetFetcher = GroupLensFetcher("movielens_1m_fetcher")
+    fetcher.run(
+        FetchRequest(
+            zip_url=app_config.download.movielens_1m_url,
+            extract_dir=archive_directory(app_config.data.ratings_file),
+            required_files=(
+                app_config.data.ratings_file,
+                app_config.data.users_file,
+                app_config.data.movies_file,
+            ),
+            auto_download=app_config.download.auto_download,
+            timeout_seconds=app_config.download.timeout_seconds,
+            user_agent=app_config.download.user_agent,
+        )
     )
     experiment = RatingExperiment(
         name="movielens_rating_experiment",

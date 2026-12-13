@@ -3,3 +3,5 @@
 __pycache__/
 *.pyc
 data/working/
+data/ml-1m/
+data/ml-32m/

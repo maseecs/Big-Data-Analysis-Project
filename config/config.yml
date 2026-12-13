@@ -16,6 +16,13 @@ data:
   users_field_count: 5
   movies_field_count: 3
 
+download:
+  auto_download: true
+  movielens_1m_url: https://files.grouplens.org/datasets/movielens/ml-1m.zip
+  movielens_32m_url: https://files.grouplens.org/datasets/movielens/ml-32m.zip
+  timeout_seconds: 120
+  user_agent: movielens-rating-experiment
+
 split:
   train_ratio: 0.8
   seed: 42
